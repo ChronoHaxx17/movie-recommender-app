@@ -1,75 +1,23 @@
-// Import React.
-// React is required for creating React/React Native components.
 import React, { useState } from 'react';
-
-// Import the React Native components that we need.
 import {
-  View,              // View is a container used to arrange UI elements.
-  Text,              // Text is used to display text on the screen.
-  TextInput,         // TextInput allows the user to enter text/numbers.
-  TouchableOpacity,   // TouchableOpacity creates a clickable/touchable button.
-  StyleSheet,         // StyleSheet is used to create styles for components.
+  View,              
+  Text,            
+  TextInput,        
+  TouchableOpacity,   
+  StyleSheet,        
 } from 'react-native';
 
-
-// App is our main functional component.
-// A component is a JavaScript function that returns the user interface.
 export default function App() {
 
-  // useState() creates a state variable.
-  //
-  // num1  -> stores the first number entered by the user.
-  // setNum1 -> function used to change the value of num1.
-  // '' -> initial value is an empty string.
   const [num1, setNum1] = useState('');
-
-
-  // State for storing the second number.
-  //
-  // num2     -> current second number.
-  // setNum2  -> function used to update num2.
   const [num2, setNum2] = useState('');
-
-
-  // State for storing the selected arithmetic operator.
-  //
-  // operator    -> stores +, -, * or /.
-  // setOperator -> changes the selected operator.
-  // '+'          -> initially the + operator is selected.
   const [operator, setOperator] = useState('+');
-
-
-  // State for storing the final calculation result.
-  //
-  // result    -> stores the answer.
-  // setResult -> function used to update the answer.
   const [result, setResult] = useState('');
-
-
-  // This function performs the calculation.
-  // It is called when the user presses the Calculate button.
   const calculate = () => {
 
-    // TextInput normally stores user input as a string.
-    //
-    // parseFloat() converts the string into a decimal number.
-    //
-    // Example:
-    // "10" -> 10
-    // "10.5" -> 10.5
+ 
     const a = parseFloat(num1);
-
-
-    // Convert the second input from a string into a number.
     const b = parseFloat(num2);
-
-
-    // Check whether the entered values are valid numbers.
-    //
-    // isNaN() means "is Not a Number".
-    //
-    // If either a OR b is not a valid number,
-    // display an error message.
     if (isNaN(a) || isNaN(b)) {
 
       // Change the result state to an error message.
@@ -79,20 +27,8 @@ export default function App() {
       return;
     }
 
-
-    // Declare a variable called answer.
-    //
-    // This variable will store the result of the calculation.
     let answer;
 
-
-    // switch checks the value of the operator.
-    //
-    // For example:
-    // operator = '+'  -> addition
-    // operator = '-'  -> subtraction
-    // operator = '*'  -> multiplication
-    // operator = '/'  -> division
     switch (operator) {
 
 
@@ -144,20 +80,11 @@ export default function App() {
     }
 
 
-    // Convert the numerical answer into a string
-    // and store it in the result state.
-    //
-    // toString() converts:
-    // 25 -> "25"
-    // 12.5 -> "12.5"
     setResult(answer.toString());
   };
 
 
-  // The return statement specifies what should be displayed
-  // on the mobile application's screen.
-  //
-  // Everything inside return() is JSX.
+
   return (
 
     // View is similar to a container.
@@ -420,7 +347,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
 
     // Border color.
-    borderColor: '#1f0a36',
+    borderColor: '#000000',
 
     // Rounds the corners.
     borderRadius: 8,
@@ -491,10 +418,10 @@ const styles = StyleSheet.create({
   operatorText: {
 
     // Make the operator symbols large.
-    fontSize: 25,
+    fontSize: 30,
 
     // Make them bold.
-    fontWeight: 'bold',
+    fontWeight: 'condensedBold',
   },
 
 
@@ -516,7 +443,7 @@ const styles = StyleSheet.create({
   calculateButton: {
 
     // Button background color.
-    backgroundColor: '#007AFF',
+    backgroundColor: '#ACE008',
 
     // Space inside the button.
     padding: 15,
@@ -539,10 +466,10 @@ const styles = StyleSheet.create({
     color: 'white',
 
     // Text size.
-    fontSize: 18,
+    fontSize: 30,
 
     // Bold text.
-    fontWeight: 'bold',
+    fontWeight: 'condensedBold',
   },
 
 
