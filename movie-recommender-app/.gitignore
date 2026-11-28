@@ -1,0 +1,30 @@
+﻿# Dependencies & build artifacts
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+android/
+ios/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+google-services.json
+GoogleService-Info.plist
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
